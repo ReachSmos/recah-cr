@@ -1880,15 +1880,30 @@ Thank you for taking the time to read my little note. 💗</p>
        ============================================================ */
     const answerFeedback = document.getElementById("answerFeedback");
 
-    document.getElementById("noButton").addEventListener("click", () => {
-      answerFeedback.textContent = "Thank you for being honest. No pressure at all — I respect your answer, and I hope we can still be kind to each other. 💗";
-      answerFeedback.classList.add("is-visible");
-    });
+const yesFormLink = "https://docs.google.com/forms/d/e/1FAIpQLSdNvdkUfxQgZmckFtyO3RsoForX1nFoVW3qsiKoyvUVg10UrQ/viewform?usp=pp_url&entry.1384791702=Yes";
+const noFormLink = "https://docs.google.com/forms/d/e/1FAIpQLSdNvdkUfxQgZmckFtyO3RsoForX1nFoVW3qsiKoyvUVg10UrQ/viewform?usp=pp_url&entry.1384791702=No,+thank+you";
 
-    document.getElementById("yesButton").addEventListener("click", () => {
-      showScreen("celebrationScreen");
-      startHeartRain();
-    });
+document.getElementById("yesButton").addEventListener("click", () => {
+
+    window.open(yesFormLink, "_blank");
+
+    answerFeedback.textContent =
+        "Your answer form is open! Please press Submit to send your answer. 💗";
+
+    answerFeedback.classList.add("is-visible");
+
+});
+
+document.getElementById("noButton").addEventListener("click", () => {
+
+    window.open(noFormLink, "_blank");
+
+    answerFeedback.textContent =
+        "Thank you for being honest. I respect your answer. 💗";
+
+    answerFeedback.classList.add("is-visible");
+
+});
 
     /* ============================================================
        6. YES CELEBRATION: FLOATING HEARTS
