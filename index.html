@@ -1878,30 +1878,59 @@ Thank you for taking the time to read my little note. 💗</p>
        5. THE ANSWER BUTTONS
        A genuine “No” must remain possible. It does not run away.
        ============================================================ */
-    const answerFeedback = document.getElementById("answerFeedback");
+   /* ============================================================
+   5. THE ANSWER BUTTONS
+   ============================================================ */
+
+const answerFeedback =
+    document.getElementById("answerFeedback");
 
 const yesFormLink = "https://docs.google.com/forms/d/e/1FAIpQLSdNvdkUfxQgZmckFtyO3RsoForX1nFoVW3qsiKoyvUVg10UrQ/viewform?usp=pp_url&entry.1384791702=Yes";
 const noFormLink = "https://docs.google.com/forms/d/e/1FAIpQLSdNvdkUfxQgZmckFtyO3RsoForX1nFoVW3qsiKoyvUVg10UrQ/viewform?usp=pp_url&entry.1384791702=No,+thank+you";
 
-document.getElementById("yesButton").addEventListener("click", () => {
+// Create an optional Google Form button
+function addFormButton(container, link) {
 
-    window.open(yesFormLink, "_blank");
+    const oldButton = container.querySelector(".form-answer-link");
 
-    answerFeedback.textContent =
-        "Your answer form is open! Please press Submit to send your answer. 💗";
+    if (oldButton) oldButton.remove();
 
-    answerFeedback.classList.add("is-visible");
+    const button = document.createElement("a");
 
-});
+    button.className = "button button-secondary form-answer-link";
+    button.href = link;
+    button.target = "_blank";
+    button.rel = "noopener noreferrer";
+    button.textContent = "Send My Answer ↗";
 
+    container.appendChild(button);
+}
+
+
+// NO BUTTON
 document.getElementById("noButton").addEventListener("click", () => {
-
-    window.open(noFormLink, "_blank");
 
     answerFeedback.textContent =
         "Thank you for being honest. I respect your answer. 💗";
 
     answerFeedback.classList.add("is-visible");
+
+    addFormButton(answerFeedback, noFormLink);
+
+});
+
+
+// YES BUTTON
+document.getElementById("yesButton").addEventListener("click", () => {
+
+    showScreen("celebrationScreen");
+
+    startHeartRain();
+
+    const celebrationButtons =
+        document.querySelector("#celebrationScreen .button-row");
+
+    addFormButton(celebrationButtons, yesFormLink);
 
 });
 
