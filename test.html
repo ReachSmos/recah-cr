@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#ffe6f1">
+
+    <title>How I Feel 💖</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+
+            background-color: #ffe6f1;
+            background-image: url("./image/heart.PNG");
+
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 100vh;
+            min-height: 100svh;
+
+            margin: 0;
+            padding: 20px 12px;
+
+            color: #333;
+        }
+
+        /* Main Container */
+
+        .container {
+            background: #fdfdfdd6;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+            text-align: center;
+
+            width: 100%;
+            max-width: 400px;
+
+            margin: auto;
+        }
+
+        /* Heading */
+
+        h1 {
+            font-size: 24px;
+
+            margin-bottom: 20px;
+
+            color: #e63946;
+        }
+
+        p {
+            font-size: 24px;
+        }
+
+        /* Input */
+
+        input[type="text"] {
+            text-align: center;
+
+            width: 85%;
+
+            padding: 12px;
+
+            font-size: 16px;
+
+            border: 2px solid #e63946;
+
+            border-radius: 20px;
+
+            margin-bottom: 20px;
+
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ff6b81;
+        }
+
+        /* Button */
+
+        button {
+            width: 85%;
+
+            min-height: 46px;
+
+            padding: 12px;
+
+            font-size: 16px;
+
+            background-color: #e63946;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            touch-action: manipulation;
+        }
+
+        button:hover {
+            background-color: #e50d0d;
+        }
+
+        /* Greeting Message */
+
+        .alert {
+            margin-top: 20px;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            display: none;
+
+            width: 100%;
+
+            text-align: left;
+
+            font-size: 16px;
+
+            line-height: 1.7;
+
+            white-space: pre-wrap;
+
+            overflow-wrap: anywhere;
+        }
+
+        /* Mobile Phone Responsive */
+
+        @media screen and (max-width: 600px) {
+
+            body {
+                align-items: flex-start;
+
+                padding: 20px 12px;
+            }
+
+            .container {
+                width: 100%;
+
+                max-width: 420px;
+
+                padding: 22px 16px;
+
+                margin-top: 20px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                font-size: 21px;
+
+                margin-bottom: 15px;
+            }
+
+            p {
+                font-size: 22px;
+            }
+
+            input[type="text"] {
+                width: 100%;
+
+                font-size: 16px;
+
+                padding: 13px;
+            }
+
+            button {
+                width: 100%;
+
+                min-height: 48px;
+
+                font-size: 17px;
+            }
+
+            .alert {
+                font-size: 14px;
+
+                line-height: 1.7;
+
+                padding: 10px;
+            }
+
+        }
+
+        /* Very Small Phones */
+
+        @media screen and (max-width: 360px) {
+
+            .container {
+                padding: 18px 12px;
+            }
+
+            h1 {
+                font-size: 19px;
+            }
+
+            .alert {
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Background Music -->
+
+    <audio id="bgMusic" loop playsinline preload="auto">
+
+        <source src="love.mp3" type="audio/mpeg">
+
+    </audio>
+
+
+    <!-- Main Container -->
+
+    <div class="container">
+
+        <h1>Please Enter Your Name</h1>
+
+        <p>😳</p>
+
+        <form id="nameForm">
+
+            <input
+                type="text"
+                id="userName"
+                placeholder="Your name here"
+                autocomplete="off"
+            >
+
+            <button type="submit">
+                Submit 💗
+            </button>
+
+        </form>
+
+        <div id="greetingMessage" class="alert"></div>
+
+    </div>
+
+
+    <script>
+
+        // Background Music
+
+        const music = document.getElementById("bgMusic");
+
+
+        function playMusic() {
+
+            music.play().catch(error => {
+
+                console.log("Music could not play:", error);
+
+            });
+
+        }
+
+
+        // Typewriter Animation
+
+        function typeWriter(element, text, speed, callback) {
+
+            let characters = Array.from(text);
+
+            let i = 0;
+
+            element.textContent = "";
+
+            function type() {
+
+                if (i < characters.length) {
+
+                    element.textContent += characters[i];
+
+                    i++;
+
+                    setTimeout(type, speed);
+
+                } else if (callback) {
+
+                    callback();
+
+                }
+
+            }
+
+            type();
+
+        }
+
+
+        // Submit Function
+
+        document.getElementById("nameForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+
+            // Play Music on Submit
+
+            playMusic();
+
+
+            // Get Username
+
+            let userName = document.getElementById("userName").value.trim();
+
+
+            // Get Message Element
+
+            let greetingMessage = document.getElementById("greetingMessage");
+
+
+            // Check Empty Name
+
+            if (userName === "") {
+
+                greetingMessage.textContent = "Please enter your name.";
+
+                greetingMessage.style.backgroundColor = "#dc3545";
+
+                greetingMessage.style.color = "white";
+
+                greetingMessage.style.display = "block";
+
+                return;
+
+            }
+
+
+            // Love Message
+
+            let additionalText = `My heart has been whispering something to me, and I think it’s finally time to tell you..... (,,>﹏<,,)
+
+I just can’t stop thinking about how amazing you are.
+You’re honestly so attractive,
+but.............
+it’s more than just that.
+
+There’s something about you that keeps me thinking about you all the time.
+
+Hmmm.
+  hmmmmmm..
+    Uhmmmmmmmmm...
+                              I LIKE YOU 🥰💖
+
+For so many reasons.
+I like your flaws, your imperfections, and the way they make you so perfectly you. 💖
+
+I love your personality, your vibe, and how you just light up everything around you. 💖
+
+Your style is effortless, and your smile... it just makes everything better.💖
+
+I made this code just to show you how deeply I’m in love with you. Every line of it reflects how I feel.🥰
+
+But no pressure, okay?
+You don’t have to feel the same way.
+I just needed to get this off my chest for my own peace of mind.
+
+Take care.😊💖(╥﹏╥)`;
+
+
+            // Show Message
+
+            greetingMessage.style.display = "block";
+
+            greetingMessage.style.backgroundColor = "transparent";
+
+            greetingMessage.style.color = "#333";
+
+
+            // Type Username
+
+            typeWriter(
+
+                greetingMessage,
+
+                `I want to say something to you, ${userName}!`,
+
+                100,
+
+                function() {
+
+                    setTimeout(function() {
+
+                        // Type Love Message
+
+                        typeWriter(
+
+                            greetingMessage,
+
+                            additionalText,
+
+                            50
+
+                        );
+
+                    }, 1000);
+
+                }
+
+            );
+
+        });
+
+    </script>
+
+</body>
+
+</html>
