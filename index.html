@@ -1539,6 +1539,74 @@
         transition-duration: 0.01ms !important;
       }
     }
+    /* SELFIE MIRROR */
+
+.selfie-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 30px auto;
+    padding: 25px;
+    text-align: center;
+
+    background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.45);
+    border-radius: 25px;
+
+    box-shadow: 0 10px 35px rgba(255,105,180,0.15);
+}
+
+.camera-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 22px;
+    background: rgba(255,182,213,0.2);
+}
+
+#selfieVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+    display: none;
+}
+
+#cameraPlaceholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #d94d91;
+}
+
+#cameraPlaceholder span {
+    font-size: 55px;
+}
+
+#cameraButton,
+#cameraStopButton {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg,#ff83bd,#d77bff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#cameraStatus {
+    font-size: 13px;
+    margin-top: 12px;
+}
   </style>
 </head>
 
@@ -1686,6 +1754,40 @@ Thank you for taking the time to read my little note. 💗</p>
             <button class="button" id="toQuestionButton" type="button">One little question <span aria-hidden="true">→</span></button>
           </div>
         </article>
+        <!-- SELFIE MIRROR -->
+<div class="selfie-card">
+
+    <h2>Little Selfie Mirror 📸</h2>
+
+    <p>A little moment just for you. 💗</p>
+
+    <div class="camera-frame">
+
+        <video
+            id="selfieVideo"
+            autoplay
+            muted
+            playsinline>
+        </video>
+
+        <div id="cameraPlaceholder">
+            <span>📷</span>
+            <p>Your camera preview will appear here.</p>
+        </div>
+
+    </div>
+   
+    <button type="button" id="cameraButton">
+        Open My Camera 💗
+    </button>
+
+    <button type="button" id="cameraStopButton" hidden>
+        Turn Off Camera
+    </button>
+
+    <p id="cameraStatus">Your camera is off.</p>
+
+</div>
       </section>
 
       <!-- ========================================================
@@ -1768,9 +1870,9 @@ Thank you for taking the time to read my little note. 💗</p>
     </section>
   </div>
 
-  <audio id="song" preload="metadata" loop playsinline>
+ <audio id="song" preload="metadata" loop playsinline>
     <source src="./love.mp3" type="audio/mpeg">
-  </audio>
+</audio>
 
   <!--
     Hidden form target: sends the selected answer to Google Apps Script
@@ -2133,94 +2235,102 @@ Thank you for taking the time to read my little note. 💗</p>
     /* ============================================================
        7. MUSIC PLAYER — MANUAL PLAY ONLY
        ============================================================ */
-    const song = document.getElementById("song");
-    const playButton = document.getElementById("playButton");
-    const stopButton = document.getElementById("stopButton");
-    const progressSlider = document.getElementById("progressSlider");
-    const currentTimeLabel = document.getElementById("currentTime");
-    const durationLabel = document.getElementById("duration");
-    const musicStatus = document.getElementById("musicStatus");
-    const equalizer = document.getElementById("equalizer");
+     const song = document.getElementById("song");
+const playButton = document.getElementById("playButton");
+const stopButton = document.getElementById("stopButton");
+const progressSlider = document.getElementById("progressSlider");
+const currentTimeLabel = document.getElementById("currentTime");
+const durationLabel = document.getElementById("duration");
+const musicStatus = document.getElementById("musicStatus");
+const equalizer = document.getElementById("equalizer");
 
-    function formatTime(seconds) {
-      if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
-      const minutes = Math.floor(seconds / 60);
-      const remainder = Math.floor(seconds % 60);
-      return `${minutes}:${String(remainder).padStart(2, "0")}`;
-    }
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+  const minutes = Math.floor(seconds / 60);
+  const remainder = Math.floor(seconds % 60);
+  return `${minutes}:${String(remainder).padStart(2, "0")}`;
+}
 
-    function setPlayerState(isPlaying) {
-      playButton.textContent = isPlaying ? "Ⅱ" : "▶";
-      playButton.setAttribute("aria-label", isPlaying ? "Pause song" : "Play song");
-      playButton.title = isPlaying ? "Pause" : "Play";
-      equalizer.classList.toggle("is-playing", isPlaying);
-      if (isPlaying) {
-        musicStatus.textContent = "Playing · enjoy the song ♫";
-      } else if (song.currentTime > 0) {
-        musicStatus.textContent = "Paused · press play to continue";
-      } else {
-        musicStatus.textContent = "Music is off · press play when you want";
-      }
-    }
+function setPlayerState(isPlaying) {
+  playButton.textContent = isPlaying ? "Ⅱ" : "▶";
+  playButton.setAttribute("aria-label", isPlaying ? "Pause song" : "Play song");
+  playButton.title = isPlaying ? "Pause" : "Play";
+  equalizer.classList.toggle("is-playing", isPlaying);
+  if (isPlaying) {
+    musicStatus.textContent = "Playing · enjoy the song ♫";
+  } else if (song.currentTime > 0) {
+    musicStatus.textContent = "Paused · press play to continue";
+  } else {
+    musicStatus.textContent = "Music is off · press play when you want";
+  }
+}
 
-    async function toggleSong() {
-      if (song.paused) {
-        try {
-          await song.play();
-          setPlayerState(true);
-        } catch (error) {
-          musicStatus.textContent = "Couldn't play love.mp3. Check the filename and folder.";
-          console.error("Audio playback failed:", error);
-        }
-      } else {
-        song.pause();
-        setPlayerState(false);
-      }
-    }
+let isToggling = false;
 
-    function stopSong() {
+async function toggleSong() {
+  if (isToggling) return;
+  isToggling = true;
+  try {
+    if (song.paused) {
+      await song.play();
+    } else {
       song.pause();
-      try {
-        song.currentTime = 0;
-      } catch (error) {
-        console.warn("The audio timeline is not ready yet.", error);
-      }
-      progressSlider.value = 0;
-      currentTimeLabel.textContent = "0:00";
-      setPlayerState(false);
-      musicStatus.textContent = "Song stopped · press play whenever you like";
     }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      musicStatus.textContent = "Music error: " + error.name;
+      console.error("Music error:", error);
+    }
+  } finally {
+    isToggling = false;
+  }
+}
 
-    playButton.addEventListener("click", toggleSong);
-    stopButton.addEventListener("click", stopSong);
+function stopSong() {
+  song.pause();
+  try { song.currentTime = 0; } catch (e) {}
+  progressSlider.value = 0;
+  currentTimeLabel.textContent = "0:00";
+  setPlayerState(false);
+  musicStatus.textContent = "Song stopped · press play whenever you like";
+}
 
-    song.addEventListener("loadedmetadata", () => {
-      durationLabel.textContent = formatTime(song.duration);
-      progressSlider.disabled = !Number.isFinite(song.duration) || song.duration <= 0;
-    });
+playButton.addEventListener("click", toggleSong);
+stopButton.addEventListener("click", stopSong);
 
-    song.addEventListener("timeupdate", () => {
-      currentTimeLabel.textContent = formatTime(song.currentTime);
-      if (Number.isFinite(song.duration) && song.duration > 0) {
-        progressSlider.value = (song.currentTime / song.duration) * 100;
-      }
-    });
+song.addEventListener("loadedmetadata", () => {
+  durationLabel.textContent = formatTime(song.duration);
+  progressSlider.disabled = !Number.isFinite(song.duration) || song.duration <= 0;
+});
 
-    song.addEventListener("play", () => setPlayerState(true));
-    song.addEventListener("pause", () => setPlayerState(false));
+song.addEventListener("timeupdate", () => {
+  currentTimeLabel.textContent = formatTime(song.currentTime);
+  if (Number.isFinite(song.duration) && song.duration > 0) {
+    progressSlider.value = (song.currentTime / song.duration) * 100;
+  }
+});
 
-    song.addEventListener("error", () => {
-      musicStatus.textContent = "Couldn't find love.mp3. Put it beside index.html.";
-    });
+song.addEventListener("play", () => setPlayerState(true));
+song.addEventListener("pause", () => setPlayerState(false));
 
-    progressSlider.addEventListener("input", () => {
-      if (Number.isFinite(song.duration) && song.duration > 0) {
-        const newTime = (Number(progressSlider.value) / 100) * song.duration;
-        song.currentTime = newTime;
-        currentTimeLabel.textContent = formatTime(newTime);
-      }
-    });
+song.addEventListener("error", () => {
+  const messages = {
+    1: "Audio loading was cancelled.",
+    2: "Cannot load audio file. Check the path.",
+    3: "Audio decoding failed.",
+    4: "Audio format is not supported."
+  };
+  musicStatus.textContent = messages[song.error?.code] || "Unknown audio error.";
+  console.error("Audio error:", song.error, song.currentSrc);
+});
 
+progressSlider.addEventListener("input", () => {
+  if (Number.isFinite(song.duration) && song.duration > 0) {
+    const newTime = (Number(progressSlider.value) / 100) * song.duration;
+    song.currentTime = newTime;
+    currentTimeLabel.textContent = formatTime(newTime);
+  }
+});
     /* ============================================================
        8. PNG FALLBACKS
        If heart.PNG cannot load, show a text heart instead.
@@ -2236,6 +2346,117 @@ Thank you for taking the time to read my little note. 💗</p>
 
     addHeartFallback("heroHeart", "heroHeartFallback");
     addHeartFallback("trackHeart", "trackHeartFallback");
+    /* ============================================================
+   SELFIE MIRROR CAMERA
+   Camera preview stays on the visitor's own device.
+   ============================================================ */
+
+const selfieVideo = document.getElementById("selfieVideo");
+const cameraButton = document.getElementById("cameraButton");
+const cameraStopButton = document.getElementById("cameraStopButton");
+const cameraStatus = document.getElementById("cameraStatus");
+const cameraPlaceholder = document.getElementById("cameraPlaceholder");
+
+let selfieStream = null;
+
+
+// OPEN CAMERA
+async function openSelfieCamera() {
+
+    try {
+
+        if (!navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia) {
+
+            throw new Error("Camera requires HTTPS or localhost.");
+        }
+
+        cameraButton.disabled = true;
+
+        cameraStatus.textContent =
+            "Waiting for your camera permission... 💗";
+
+        selfieStream = await navigator.mediaDevices.getUserMedia({
+
+            video: {
+                facingMode: "user"
+            },
+
+            audio: false
+
+        });
+
+        selfieVideo.srcObject = selfieStream;
+
+        await selfieVideo.play();
+
+        selfieVideo.style.display = "block";
+
+        cameraPlaceholder.style.display = "none";
+
+        cameraButton.hidden = true;
+
+        cameraStopButton.hidden = false;
+
+        cameraStatus.textContent =
+            "Your camera is on! Enjoy your little mirror. 💗";
+
+    }
+
+    catch (error) {
+
+        console.error("Camera error:", error);
+
+        cameraStatus.textContent =
+            "Camera unavailable. Please check your camera permission.";
+
+    }
+
+    finally {
+
+        cameraButton.disabled = false;
+
+    }
+
+}
+
+
+// STOP CAMERA
+function stopSelfieCamera() {
+
+    if (selfieStream) {
+
+        selfieStream.getTracks().forEach(track => {
+            track.stop();
+        });
+
+        selfieStream = null;
+
+    }
+
+    selfieVideo.srcObject = null;
+
+    selfieVideo.style.display = "none";
+
+    cameraPlaceholder.style.display = "flex";
+
+    cameraButton.hidden = false;
+
+    cameraStopButton.hidden = true;
+
+    cameraStatus.textContent = "Your camera is off. 💗";
+
+}
+
+
+// BUTTONS
+cameraButton.addEventListener("click", openSelfieCamera);
+
+cameraStopButton.addEventListener("click", stopSelfieCamera);
+
+
+// STOP WHEN LEAVING THE PAGE
+window.addEventListener("pagehide", stopSelfieCamera);
 
     /* ============================================================
        9. INITIAL STATE
